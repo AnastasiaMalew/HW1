@@ -1,25 +1,26 @@
 package org.skypro.skyshop;
 
+import org.skypro.skyshop.Article;
+import org.skypro.skyshop.SearchEngine;
+import org.skypro.skyshop.Searchable;
+import org.skypro.skyshop.basket.ProductBasket;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.product.Product;
-import org.skypro.skyshop.basket.ProductBasket;
 import org.skypro.skyshop.product.SimpleProduct;
-import org.skypro.skyshop.Article;
 
-import java.util.Map;
 import java.util.List;
 import java.util.Set;
-import java.util.TreeSet;
+import java.util.UUID;
 
 public class App {
     public static void main(String[] args) {
         ProductBasket basket = new ProductBasket();
 
-        basket.add(new SimpleProduct("Растительное молоко", 130));
-        basket.add(new SimpleProduct("Шоколад", 340));
-        basket.add(new DiscountedProduct("Зеленый чай", 129, 25));
-        basket.add(new FixPriceProduct("Гречка"));
+        basket.add(new SimpleProduct(UUID.randomUUID(), "Растительное молоко", 130));
+        basket.add(new SimpleProduct(UUID.randomUUID(), "Шоколад", 340));
+        basket.add(new DiscountedProduct(UUID.randomUUID(), "Зеленый чай", 129, 25));
+        basket.add(new FixPriceProduct(UUID.randomUUID(), "Гречка"));
 
         System.out.println("Содержимое корзины до удаления:");
         basket.printBasketContents();
@@ -36,7 +37,7 @@ public class App {
             System.out.println("Список пуст");
         } else {
             for (Product p : removedExisting) {
-                System.out.println(p.toString());
+                System.out.println(p);
             }
         }
 
@@ -52,7 +53,7 @@ public class App {
             System.out.println("Список пуст");
         } else {
             for (Product p : removedNonExisting) {
-                System.out.println(p.toString());
+                System.out.println(p);
             }
         }
 
@@ -61,7 +62,6 @@ public class App {
         System.out.println();
 
         System.out.println("Есть ли в корзине Зеленый чай? " + basket.containsProductByName("Зеленый чай"));
-
         System.out.println("Есть ли в корзине Молоко? " + basket.containsProductByName("Молоко"));
 
         System.out.println("Очистка корзины");
@@ -71,7 +71,6 @@ public class App {
         basket.printBasketContents();
 
         System.out.println("Стоимость пустой корзины: " + basket.getTotalCost());
-
         System.out.println("Есть ли растительное молоко в пустой корзине? " +
                 basket.containsProductByName("Растительное молоко"));
 
@@ -79,12 +78,16 @@ public class App {
 
         SearchEngine engine = new SearchEngine();
 
-        engine.addItem(new SimpleProduct("Растительное молоко", 130));
-        engine.addItem(new SimpleProduct("Шоколад", 340));
-        engine.addItem(new DiscountedProduct("Зеленый чай", 129, 25));
-        engine.addItem(new FixPriceProduct("Гречка"));
-        engine.addItem(new SimpleProduct("Бананы", 150));
-        engine.addItem(new SimpleProduct("Какао", 250));
+        engine.addItem(new SimpleProduct(UUID.randomUUID(), "Растительное молоко", 130));
+        engine.addItem(new SimpleProduct(UUID.randomUUID(), "Шоколад", 340));
+        engine.addItem(new DiscountedProduct(UUID.randomUUID(), "Зеленый чай", 129, 25));
+        engine.addItem(new FixPriceProduct(UUID.randomUUID(), "Гречка"));
+        engine.addItem(new SimpleProduct(UUID.randomUUID(), "Бананы", 150));
+        engine.addItem(new SimpleProduct(UUID.randomUUID(), "Какао", 250));
+        engine.addItem(new Article(UUID.randomUUID(),
+                "Как выбрать растительное молоко: обзор видов и цен",
+                "Сравним овсяное, миндальное, кокосовое и соевое молоко: вкус, цена и польза."));
+
 
         testSearch(engine, "молоко");
         testSearch(engine, "чай");
@@ -92,48 +95,45 @@ public class App {
         testSearch(engine, "шоколад");
         testSearch(engine, "рыба");
 
-
-
-
         System.out.println();
 
         System.out.println("Проверка ошибок:");
 
-    try {
-        basket.add(new SimpleProduct("Странное молоко", 0));
-    } catch (IllegalArgumentException e) {
-        System.out.println("Ошибка! Не удается добавить товар! " + e.getMessage());
-    }
+        try {
+            basket.add(new SimpleProduct(UUID.randomUUID(), "Странное молоко", 0));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка! Не удается добавить товар! " + e.getMessage());
+        }
 
-    try {
-        basket.add(new SimpleProduct("Странный шоколад", -35));
-    } catch (IllegalArgumentException e) {
-        System.out.println("Ошибка! Не удается добавить товар! " + e.getMessage());
-    }
+        try {
+            basket.add(new SimpleProduct(UUID.randomUUID(), "Странный шоколад", -35));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка! Не удается добавить товар! " + e.getMessage());
+        }
 
-    try {
-        basket.add(new SimpleProduct("", 89));
-    } catch (IllegalArgumentException e) {
-        System.out.println("Ошибка! Не удается добавить товар! " + e.getMessage());
-    }
+        try {
+            basket.add(new SimpleProduct(UUID.randomUUID(), "", 89));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка! Не удается добавить товар! " + e.getMessage());
+        }
 
-    try {
-        basket.add(new SimpleProduct("    ", 100));
-    } catch (IllegalArgumentException e) {
-        System.out.println("Ошибка! Не удается добавить товар! " + e.getMessage());
-    }
+        try {
+            basket.add(new SimpleProduct(UUID.randomUUID(), "    ", 100));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка! Не удается добавить товар! " + e.getMessage());
+        }
 
-    try {
-        basket.add(new DiscountedProduct("Странный корм для кошек", 0, 40));
-    } catch (IllegalArgumentException e) {
-        System.out.println("Ошибка! Не удается добавить товар! " + e.getMessage());
-    }
+        try {
+            basket.add(new DiscountedProduct(UUID.randomUUID(), "Странный корм для кошек", 0, 40));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка! Не удается добавить товар! " + e.getMessage());
+        }
 
-    try {
-        basket.add(new DiscountedProduct("Странное какао", 245, 135));
-    } catch (IllegalArgumentException e) {
-        System.out.println("Ошибка! Не удается добавить товар! " + e.getMessage());
-    }
+        try {
+            basket.add(new DiscountedProduct(UUID.randomUUID(), "Странное какао", 245, 135));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка! Не удается добавить товар! " + e.getMessage());
+        }
     }
 
     private static void testSearch(SearchEngine engine, String query) {
@@ -148,8 +148,6 @@ public class App {
             System.out.println(name + " (длина: " + name.length() + ")");
         }
 
-
         System.out.println();
     }
 }
-

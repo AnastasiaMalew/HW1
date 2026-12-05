@@ -1,5 +1,7 @@
 package org.skypro.skyshop;
 
+import java.util.UUID;
+
 public interface Searchable {
 
     String getSearchTerm();
@@ -13,4 +15,6 @@ public interface Searchable {
         }
 
     int hashCode();
+
+    UUID getId();
 }
