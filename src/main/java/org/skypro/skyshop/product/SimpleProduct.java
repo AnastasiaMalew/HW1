@@ -1,12 +1,14 @@
 package org.skypro.skyshop.product;
 
+import java.util.UUID;
+
 public class SimpleProduct extends Product {
-    private double price;
+    private final double price;
 
-    public SimpleProduct(String name, double price) {
-        super(name);
+    public SimpleProduct(UUID id, String name, double price) {
+        super(id, name);
 
-        if(price <= 0) {
+        if (price <= 0) {
             throw new IllegalArgumentException("Цена должна быть больше 0");
         }
         this.price = price;
@@ -24,6 +26,6 @@ public class SimpleProduct extends Product {
 
     @Override
     public String toString() {
-        return getName() + ": " + getPrice();
+        return getName() + " (" + getPrice() + " руб.)";
     }
 }
