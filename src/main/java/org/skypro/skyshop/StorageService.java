@@ -1,6 +1,8 @@
 package org.skypro.skyshop;
 
+import org.skypro.skyshop.product.Product;
 import org.springframework.stereotype.Service;
+
 import java.util.*;
 
 @Service
@@ -13,6 +15,13 @@ public class StorageService {
 
     public Optional<Searchable> getById(UUID id) {
         return Optional.ofNullable(storage.get(id));
+    }
+
+    public Optional<Product> getProductById(UUID id) {
+        if (storage.get(id) instanceof Product product) {
+            return Optional.of(product);
+        }
+        return Optional.empty();
     }
 
     public Collection<Searchable> getAll() {
