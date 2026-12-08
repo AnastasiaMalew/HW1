@@ -3,15 +3,25 @@ package org.skypro.skyshop.product;
 import org.skypro.skyshop.Searchable;
 
 import java.util.Objects;
+import java.util.UUID;
 
 public abstract class Product implements Searchable {
+    private final UUID id;
     private final String name;
 
-    public Product(String name) {
+    public Product(UUID id, String name) {
+        if (id == null) {
+            throw new IllegalArgumentException("Идентификатор продукта не может быть null");
+        }
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Название продукта не может быть пустым");
         }
+        this.id = id;
         this.name = name;
+    }
+
+    public UUID getId() {
+        return id;
     }
 
     @Override
@@ -42,12 +52,11 @@ public abstract class Product implements Searchable {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Product product = (Product) o;
-        return Objects.equals(name, product.name);
+        return Objects.equals(id, product.id);
     }
 
     @Override
     public int hashCode() {
-        return  Objects.hash(name);
+        return Objects.hash(id);
     }
 }
-

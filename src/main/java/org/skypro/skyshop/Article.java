@@ -1,19 +1,29 @@
 package org.skypro.skyshop;
 
 import java.util.Objects;
+import java.util.UUID;
 
 public class Article implements Searchable {
 
+    private final UUID id;
     private final String nameArticle;
     private final String textArticle;
 
-    public Article(String nameArticle, String textArticle) {
+    public Article(UUID id, String nameArticle, String textArticle) {
+        if (id == null) {
+            throw new IllegalArgumentException("Идентификатор статьи отсутствует");
+        }
         if (nameArticle == null || textArticle == null) {
-            throw new IllegalArgumentException("Название и текст статьи отсутствует");
+            throw new IllegalArgumentException("Название и текст статьи отсутствуют");
         }
-        this.nameArticle =nameArticle;
-        this.textArticle =textArticle;
-        }
+        this.id = id;
+        this.nameArticle = nameArticle;
+        this.textArticle = textArticle;
+    }
+
+    public UUID getId() {
+        return id;
+    }
 
     public String getNameArticle() {
         return nameArticle;
@@ -48,11 +58,11 @@ public class Article implements Searchable {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Article article = (Article) o;
-        return Objects.equals(nameArticle,article.nameArticle);
+        return Objects.equals(id, article.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(nameArticle);
+        return Objects.hash(id);
     }
 }

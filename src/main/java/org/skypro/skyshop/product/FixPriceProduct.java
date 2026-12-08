@@ -1,10 +1,12 @@
 package org.skypro.skyshop.product;
 
+import java.util.UUID;
+
 public class FixPriceProduct extends Product {
     private static final double FIXED_PRICE = 99;
 
-    public FixPriceProduct(String name) {
-        super(name);
+    public FixPriceProduct(UUID id, String name) {
+        super(id, name);
     }
 
     @Override
