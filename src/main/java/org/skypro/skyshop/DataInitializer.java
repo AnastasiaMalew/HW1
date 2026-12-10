@@ -36,5 +36,8 @@ public class DataInitializer implements CommandLineRunner {
                 "Разбираем состав зеленого чая и его влияние на здоровье."));
 
         System.out.println("Магазин заполнен товарами! Всего записей: " + storageService.getAll().size());
+
+        storageService.getAll().forEach(item ->
+                System.out.println(item.getId() + " — " + item.getName()));
     }
 }
