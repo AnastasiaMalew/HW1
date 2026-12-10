@@ -1,5 +1,6 @@
 package org.skypro.skyshop;
 
+import org.skypro.skyshop.exceptions.NoSuchProductException;
 import org.skypro.skyshop.product.Product;
 import org.springframework.stereotype.Service;
 
@@ -17,11 +18,11 @@ public class StorageService {
         return Optional.ofNullable(storage.get(id));
     }
 
-    public Optional<Product> getProductById(UUID id) {
+    public Product getProductById(UUID id) {
         if (storage.get(id) instanceof Product product) {
-            return Optional.of(product);
+            return product;
         }
-        return Optional.empty();
+        throw new NoSuchProductException("Продукт с id " + id + " не найден");
     }
 
     public Collection<Searchable> getAll() {

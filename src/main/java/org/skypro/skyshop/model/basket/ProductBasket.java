@@ -15,7 +15,7 @@ public class ProductBasket {
     private final Map<UUID, Integer> products = new HashMap<>();
 
     public void addProduct(UUID id) {
-        products.merge(id, 1, Integer::sum);
+        products.put(id, products.getOrDefault(id, 0) + 1);
     }
 
     public Map<UUID, Integer> getProductsInBasket() {
